@@ -1,9 +1,9 @@
-# Press Ctrl+F5 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
-import func.functions as functions
-from func import TaskModel
+import func.presentation.capture_data_func as Functions
+import func.repository.repository_functions as repositoryFunctions
+import func.usecase.show_all_task_use_case as showTask
+import func.domain.task_model as Model
 
-"""Background"""
+"""*Background Notes"""
 #.strip() — elimina espacios al inicio/final
 #.lower() — convierte a minúsculas (acepta "Y" y "y")
 #not in ["y", "n"] — rechaza cualquier cosa que no sea esas dos opciones
@@ -17,25 +17,22 @@ def get_yes_no_input(prompt):
         print("Invalid input. Please enter 'y' or 'n'.")
 
 
-def taskManagerSetup():
-    # Use a breakpoint in the code line below to debug your script.
-    print(f"Welcome:")  # Press F9 to toggle the breakpoint.
+def task_manager_setup():
+    print(f"Welcome:")
     print()
     while True:
-        task = functions.captureTaskName()
-        priority = functions.captureTaskPriority(task)
+        task = Functions.capture_task_name()
+        priority = Functions.capture_task_priority(task)
 
-        task = TaskModel.TareaModel(task, priority)
+        task = Model.TaskModel(task, priority)
         print("CREATING NEW TASK")
         print(task.descripcion)
 
-        functions.saveTask(task)
-        functions.printTask()
+        repositoryFunctions.save_task(task)
+        showTask.printTask()
         inputContinue = get_yes_no_input("Want to capture another task? [y/n]: ")
         if inputContinue == "n":
             break
 
-# Press the green button in the gutter to run the script.
 if __name__ == '__main__':
-    taskManagerSetup()
-
+    task_manager_setup()
