@@ -18,7 +18,7 @@ def update_task_status(task_name, status):
     DataSource.task_manager.update_task_status(task_name, status)
 
 def verify_task(task_name):
-    query_res =DataSource.task_manager.get_task_by_name(task_name)
+    query_res =DataSource.task_manager.task_by_name_exists(task_name)
     return query_res
 
 def delete_task(task_name):

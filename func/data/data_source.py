@@ -41,7 +41,7 @@ class TaskManager:
     def update_task_status(self, name, status):
        for task in self.tasks:
            if task.description == name:
-               task.status = status
+               task.completed = status
                print("status updated")
                return
        print("Task not found")

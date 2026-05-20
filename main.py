@@ -30,12 +30,11 @@ def task_manager_setup():
     print()
     while True:
         print("1 -Capture Task")
-        print("2 -Edit Task name")
+        print("2 -Edit Task priority")
         print("3 -Update status of task [Finished-True/False]")
-        print("4 -Update priority")
-        print("5 -Delete Task")
-        print("6 -View all tasks")
-        print("7 -Exit")
+        print("4 -Delete Task")
+        print("5 -View all tasks")
+        print("6 -Exit")
         option= only_digits_input("Select an option: ")
         inputContinue =""
 
@@ -60,19 +59,18 @@ def task_manager_setup():
                 status = Functions.capture_task_status(task)
                 if repositoryFunctions.verify_task(task):
                     repositoryFunctions.update_task_status(task,status)
-
+                else:
+                    print("Task doesn't exist")
             case 4:
-                """TODO: Update priority"""
-            case 5:
                 task = Functions.capture_task_name()
                 if repositoryFunctions.verify_task(task):
                     op_res = repositoryFunctions.delete_task(task.strip())
                     print(f"Task {task} deleted: {op_res}")
                 else:
                     print("Task doesn't exist")
-            case 6:
+            case 5:
                 showTask.printTask()
-            case 7:
+            case 6:
                 inputContinue = "n"
 
         inputContinue = get_yes_no_input("Want to perform another action? [y/n]: ")

@@ -24,9 +24,14 @@ def capture_task_priority(taskName):
         print(ONLY_CHAR_ERROR)
 
 def capture_task_status(taskName):
+    #dictionary
+    mapping = {
+        "t": True,
+        "f": False,
+    }
     while True:
-        print("Status: [True / False]-[T/F]")
+        print("Status: [True / False]-[T/F/t/f]")
         user_Input = input(f"enter the status of the task: {taskName} \n").strip().lower()
-        if user_Input in ["T", "F","t","f"]:
-            return user_Input
+        if user_Input in mapping:
+            return mapping[user_Input]
         print(ONLY_TRUE_FALSE_ERROR)
