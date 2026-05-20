@@ -1,4 +1,9 @@
+from func.domain.task_priority import Priority
+
+
 class TaskManager:
+    """DATA SOURCE of the information
+    it can be a list, a JSON, an api call, a database, etc. """
 
     def __init__(self):
         self.tasks = []
@@ -8,5 +13,47 @@ class TaskManager:
 
     def get_all_tasks(self):
         return self.tasks
+
+    def task_by_name_exists(self, name):
+        for task in self.tasks:
+            if task.description == name:
+                return True
+
+        return False
+
+    def remove_task(self, task_param):
+        for task in self.tasks:
+            if task.description == task_param:
+                self.tasks.remove(task)
+                print("List updated")
+                return True
+        return False
+
+    def edit_task_priority(self, name, priority):
+        for task in self.tasks:
+            if task.description == name:
+                task.priority = priority
+                print("priority updated")
+                return
+
+        print("Task not found")
+
+    def update_task_status(self, name, status):
+       for task in self.tasks:
+           if task.description == name:
+               task.status = status
+               print("status updated")
+               return
+       print("Task not found")
+
+    def map_task_priority(self, priority):
+        mapping = {
+            "h": Priority.HIGH,
+            "m": Priority.MEDIUM,
+            "l": Priority.LOW
+        }
+        priority = mapping.get(priority)
+        return priority
+
 
 task_manager = TaskManager()

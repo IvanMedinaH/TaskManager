@@ -1,9 +1,9 @@
 class TaskModel:
         def __init__(self, description, priority):
-            self.descripcion = description
-            self.prioridad = priority
-            self.completada = False
+            self.description = description
+            self.priority = priority
+            self.completed = False
 
         def __str__(self):
-            return f"Task: {self.descripcion} | Priority: {self.prioridad}| Completada: {self.completada}"
+            return f"Task: {self.description} | Priority: {self.priority}| Completada: {self.completed}"
 

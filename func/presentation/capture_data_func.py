@@ -1,8 +1,11 @@
-from func.data import data_source
-
 ONLY_TEXT_ERROR = "Insert only text for Tasks"
 ONLY_CHAR_ERROR = "Invalid input. Use h (high), m (medium), or l (low)"
 ONLY_INT_ERROR = "Insert only integer for the priority"
+ONLY_TRUE_FALSE_ERROR = "Insert only true or false"
+
+"""Use this functions only to capture TASK NAMES or PRIORITY
+as this contains specific instructions embedded in the action performed
+"""
 
 def capture_task_name():
     while True:
@@ -20,10 +23,10 @@ def capture_task_priority(taskName):
             return user_Input
         print(ONLY_CHAR_ERROR)
 
-
-def print_task():
-    print("TASK LIST:")
-    for task in data_source.task_manager.get_all_tasks():
-        print(task)
-
-
+def capture_task_status(taskName):
+    while True:
+        print("Status: [True / False]-[T/F]")
+        user_Input = input(f"enter the status of the task: {taskName} \n").strip().lower()
+        if user_Input in ["T", "F","t","f"]:
+            return user_Input
+        print(ONLY_TRUE_FALSE_ERROR)
