@@ -1,9 +1,12 @@
-from unittest import case
+from colorama import Fore
 
-import func.presentation.capture_data_func as Functions
-import func.repository.repository_functions as repositoryFunctions
-import func.usecase.show_all_task_use_case as showTask
-import func.domain.task_model as Model
+import app.domain.task_model as Model
+import app.presentation.capture_data_func as Functions
+import app.repository.repository_functions as repositoryFunctions
+import  app.presentation.menu.main_menu as MainMenu
+import app.presentation.show_data as Display
+from app.data.local.impl.tip_data_manager import TipDataManager
+from app.usecase.get_csvdata_use_case import GetTipsUseCase
 
 """*Background Notes"""
 #.strip() — elimina espacios al inicio/final
@@ -18,25 +21,13 @@ def get_yes_no_input(prompt):
             return user_input
         print("Invalid input. Please enter 'y' or 'n'.")
 
-def only_digits_input(prompt):
-    while True:
-        user_input = input(prompt).strip()
-        if user_input.isdigit():
-            return user_input
-        print("only numbers allowed.")
+
 
 def task_manager_setup():
     print(f"Welcome:")
     print()
     while True:
-        print("1 -Capture Task")
-        print("2 -Edit Task priority")
-        print("3 -Update status of task [Finished-True/False]")
-        print("4 -Delete Task")
-        print("5 -View all tasks")
-        print("6 -Exit")
-        option= only_digits_input("Select an option: ")
-        inputContinue =""
+        option = MainMenu.menu.show_menu()
 
         match int(option):
             case 1:
@@ -69,11 +60,33 @@ def task_manager_setup():
                 else:
                     print("Task doesn't exist")
             case 5:
-                showTask.printTask()
+                #showTask.printTask()
+                data = repositoryFunctions.get_all_task_from_file()
+                Display.show_title("All tasks data:")
+                Display.clean_task_list(data)
             case 6:
                 inputContinue = "n"
+            case 7:
+                repository = TipDataManager()
+                use_case = GetTipsUseCase(repository)
+                tips = use_case.execute()
 
-        inputContinue = get_yes_no_input("Want to perform another action? [y/n]: ")
+                # encabezado
+                print(f"{'Bill':>8} {'Tip':>6} {'Sex':<8} {'Smoker':<7} {'Day':<5} {'Meal':<8} {'Size':>4}")
+                print("-" * 50)
+
+                # filas
+                for tip in tips:
+                    print(f"{tip.total_bill:>8.2f} "
+                          f"{tip.tip:>6.2f} "
+                          f"{tip.sex:<8} "
+                          f"{str(tip.smoker):<7} "
+                          f"{tip.day:<5} "
+                          f"{tip.meal_time:<8} "
+                          f"{tip.size:>4}")
+
+        Display.show_title("Want to perform another action? [y/n]: ")
+        inputContinue = get_yes_no_input("")
         if inputContinue == "n":
             break
 

@@ -18,9 +18,9 @@ def capture_task_name():
 def capture_task_priority(taskName):
     while True:
         print("Priority: [high / medium / low]-[h/m/l]")
-        user_Input = input(f"enter the priority of the task: {taskName} \n").strip().lower()
-        if user_Input in ["h", "m", "l"]:
-            return user_Input
+        user_input = input(f"enter the priority of the task: {taskName} \n").strip().lower()
+        if user_input in ["h", "m", "l"]:
+            return user_input
         print(ONLY_CHAR_ERROR)
 
 def capture_task_status(taskName):
@@ -31,7 +31,7 @@ def capture_task_status(taskName):
     }
     while True:
         print("Status: [True / False]-[T/F/t/f]")
-        user_Input = input(f"enter the status of the task: {taskName} \n").strip().lower()
-        if user_Input in mapping:
-            return mapping[user_Input]
+        user_input = input(f"enter the status of the task: {taskName} \n").strip().lower()
+        if user_input in mapping:
+            return mapping[user_input]
         print(ONLY_TRUE_FALSE_ERROR)

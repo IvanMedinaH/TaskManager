@@ -1,0 +1,8 @@
+Task: play games | Priority: l| Completada: False
+Task: read | Priority: h| Completada: False
+Task: play games | Priority: l| Completada: False
+Task: do chores | Priority: h| Completada: False
+Task: coding | Priority: h| Completada: False
+Task: play videogames | Priority: l| Completada: False
+Task: Coding things | Priority: h| Completada: False
+Task: Read comics | Priority: h| Completada: False

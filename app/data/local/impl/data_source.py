@@ -1,7 +1,8 @@
-from func.domain.task_priority import Priority
+from app.data.local.repository.task_repository import TaskRepository
+from app.domain.task_priority import Priority
 
 
-class TaskManager:
+class TaskManager(TaskRepository):
     """DATA SOURCE of the information
     it can be a list, a JSON, an api call, a database, etc. """
 
@@ -24,7 +25,7 @@ class TaskManager:
     def remove_task(self, task_param):
         for task in self.tasks:
             if task.description == task_param:
-                self.tasks.remove(task)
+                self.tasks.remove(task) #remove uses a value vs pop() uses an index to remove elements
                 print("List updated")
                 return True
         return False

@@ -1,4 +1,4 @@
-import func.repository.repository_functions as RepositoryFunctions
+import app.repository.repository_functions as RepositoryFunctions
 
 def printTask():
     print("TASK LIST:")
