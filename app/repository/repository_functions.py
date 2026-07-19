@@ -1,5 +1,5 @@
-import app.data.local.impl.data_source as DataSource
-import app.data.local.impl.local_data_source as LocalDataSource
+import app.data.local.impl.impl_memory_task_manager as DataSource
+import app.data.local.impl.impl_file_task_manager as LocalDataSource
 
 def save_task(task):
     DataSource.task_manager.add_task(task)

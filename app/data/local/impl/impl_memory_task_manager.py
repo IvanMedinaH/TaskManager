@@ -1,8 +1,11 @@
+from typing import List
+
 from app.data.local.repository.task_repository import TaskRepository
-from app.domain.task_priority import Priority
+from app.domain.model.task_model import TaskModel
+from app.domain.model.task_priority import Priority
 
 
-class TaskManager(TaskRepository):
+class MemoryTaskManager(TaskRepository):
     """DATA SOURCE of the information
     it can be a list, a JSON, an api call, a database, etc. """
 
@@ -14,6 +17,10 @@ class TaskManager(TaskRepository):
 
     def get_all_tasks(self):
         return self.tasks
+
+    def get_tasks(self) ->List[TaskModel]:
+        tasks = []
+        return tasks
 
     def task_by_name_exists(self, name):
         for task in self.tasks:
@@ -57,4 +64,4 @@ class TaskManager(TaskRepository):
         return priority
 
 
-task_manager = TaskManager()
+task_manager = MemoryTaskManager()

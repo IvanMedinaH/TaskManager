@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from app.domain.csv_data_model import TipCSV
+from app.domain.model.csv_data_model import TipCSV
 
 
 class DataRepository(ABC):

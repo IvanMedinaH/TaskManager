@@ -6,3 +6,8 @@ Task: coding | Priority: h| Completada: False
 Task: play videogames | Priority: l| Completada: False
 Task: Coding things | Priority: h| Completada: False
 Task: Read comics | Priority: h| Completada: False
+Task: Code in python | Priority: h| Completada: False
+Task: hacer stream | Priority: m| Completada: False
+Task: Coding in Python | Priority: l| Completada: False
+Task: Listen a podcast | Priority: l| Completada: False
+Task: Listen a podcast | Priority: l| Completada: False

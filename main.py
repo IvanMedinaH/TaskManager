@@ -1,12 +1,18 @@
-from colorama import Fore
-
-import app.domain.task_model as Model
-import app.presentation.capture_data_func as Functions
+#python&domain
+import app.domain.model.task_model as Model
+import app.presentation.console.capture_data_func as Functions
 import app.repository.repository_functions as repositoryFunctions
-import  app.presentation.menu.main_menu as MainMenu
-import app.presentation.show_data as Display
+#UI
+import app.presentation.desktop.menu.main_menu as MainMenu
+import app.presentation.console.show_data as Display
+#Manager&Impl
+from app.data.local.impl.impl_file_task_manager import file_task_manager
+from app.data.local.impl.question_manager import QuestionManager
 from app.data.local.impl.tip_data_manager import TipDataManager
-from app.usecase.get_csvdata_use_case import GetTipsUseCase
+#UseCase
+from app.domain.usecase.questions.get_all_questions_use_case import GetAllQuestionsUseCase
+from app.domain.usecase.csv.get_csvdata_use_case import GetTipsUseCase
+from app.domain.usecase.tasks.get_all_tasks_use_case import GetAllTasksUseCase
 
 """*Background Notes"""
 #.strip() — elimina espacios al inicio/final
@@ -60,17 +66,16 @@ def task_manager_setup():
                 else:
                     print("Task doesn't exist")
             case 5:
-                #showTask.printTask()
-                data = repositoryFunctions.get_all_task_from_file()
+                data = GetAllTasksUseCase(file_task_manager).execute()
+                #data = repositoryFunctions.get_all_task_from_file()
                 Display.show_title("All tasks data:")
                 Display.clean_task_list(data)
             case 6:
                 inputContinue = "n"
             case 7:
                 repository = TipDataManager()
-                use_case = GetTipsUseCase(repository)
-                tips = use_case.execute()
-
+                use_case1 = GetTipsUseCase(repository)
+                tips = use_case1.execute()
                 # encabezado
                 print(f"{'Bill':>8} {'Tip':>6} {'Sex':<8} {'Smoker':<7} {'Day':<5} {'Meal':<8} {'Size':>4}")
                 print("-" * 50)
@@ -84,6 +89,13 @@ def task_manager_setup():
                           f"{tip.day:<5} "
                           f"{tip.meal_time:<8} "
                           f"{tip.size:>4}")
+
+            case 8:
+                question_repo = QuestionManager()
+                use_case2 = GetAllQuestionsUseCase(question_repo)
+                question_list = use_case2.execute()
+                question_repo.print_question_list(question_list)
+
 
         Display.show_title("Want to perform another action? [y/n]: ")
         inputContinue = get_yes_no_input("")

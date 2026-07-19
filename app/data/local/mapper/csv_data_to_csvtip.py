@@ -1,7 +1,7 @@
 import csv
 from typing import List
 
-from app.domain.csv_data_model import TipCSV
+from app.domain.model.csv_data_model import TipCSV
 
 
 def map_csvdata_to_csvtip(csv_reader: csv.DictReader[str])-> List[TipCSV]:

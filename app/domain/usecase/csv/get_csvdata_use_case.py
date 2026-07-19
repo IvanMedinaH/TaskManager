@@ -1,7 +1,7 @@
 from typing import List
 
 from app.data.local.repository.csv_data_repository import DataRepository
-from app.domain.csv_data_model import TipCSV
+from app.domain.model.csv_data_model import TipCSV
 
 
 class GetTipsUseCase:

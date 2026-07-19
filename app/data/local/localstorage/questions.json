@@ -1,0 +1,37 @@
+{
+ "questions": [
+        {
+            "question": "What is Python?",
+            "alternatives": [
+                "A programming language",
+                "A database",
+                "An operating system",
+                "A web browser",
+                "A game engine"
+            ],
+            "correct_answer": 0
+        },
+        {
+            "question": "Which keyword is used to define a function in Python?",
+            "alternatives": [
+                "func",
+                "function",
+                "def",
+                "lambda",
+                "method"
+            ],
+            "correct_answer": 2
+        },
+        {
+            "question": "What data type is returned by len()?",
+            "alternatives": [
+                "float",
+                "str",
+                "bool",
+                "int",
+                "list"
+            ],
+            "correct_answer": 3
+        }
+     ]
+ }
